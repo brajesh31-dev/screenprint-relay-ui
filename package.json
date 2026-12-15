@@ -1,0 +1,57 @@
+{
+  "name": "@brajesh31-dev/screenprint-relay-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "description": "Original storyboard timing and layout instruments.",
+  "exports": {
+    ".": "./screenprint-relay-ui.js",
+    "./timeline": "./timeline/timeline.js",
+    "./crop": "./crop/crop.js",
+    "./frames": "./frames/frames.js",
+    "./slate": "./slate/slate.js",
+    "./dialogue": "./dialogue/dialogue.js",
+    "./contact": "./contact/contact.js",
+    "./caption": "./caption/caption.js",
+    "./contrast": "./contrast/contrast.js",
+    "./names": "./names/names.js",
+    "./cue": "./cue/cue.js"
+  },
+  "files": [
+    "screenprint-relay-ui.js",
+    "timeline/timeline.js",
+    "crop/crop.js",
+    "frames/frames.js",
+    "slate/slate.js",
+    "dialogue/dialogue.js",
+    "contact/contact.js",
+    "caption/caption.js",
+    "contrast/contrast.js",
+    "names/names.js",
+    "cue/cue.js",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/package.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/screenprint-relay-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/screenprint-relay-ui/",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
