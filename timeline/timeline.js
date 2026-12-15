@@ -22,12 +22,14 @@ export class RelayTimeline extends HTMLElement{
   .ghost{opacity:0;mix-blend-mode:screen}.edge{transform-box:fill-box;transform-origin:left;transform:scaleX(var(--progress,0))}
   .aperture{filter:none}.iris{transform-box:fill-box;transform-origin:center}.pulse{opacity:0}.feed{transform:translateY(var(--travel,0px))}
   [data-active=true] .iris{animation:shutter-seat var(--cycle,.3s) cubic-bezier(.21,.78,.34,1) both}
-  [data-active=true] .aperture{animation:expose var(--cycle,.3s) linear both}
-  [data-active=true] .pulse{animation:inverse-burst var(--cycle,.3s) linear both}
+  [data-active=true] .aperture{animation:soft-expose var(--cycle,.3s) linear both}
+  [data-active=true][data-negative=true] .aperture{animation-name:expose}
+  [data-active=true][data-negative=true] .pulse{animation:inverse-burst var(--cycle,.3s) linear both}
   [data-active=true] .ghost{animation:afterimage var(--cycle,.3s) ease-out both}
   [data-active=true] .feed{animation:pull-down var(--cycle,.3s) cubic-bezier(.23,.75,.35,1.05) both}
   @keyframes shutter-seat{0%{transform:scaleY(.86)}22%{transform:scaleY(.045)}54%{transform:scaleY(1.048)}75%{transform:scaleY(.974)}100%{transform:scaleY(1)}}
   @keyframes expose{0%,21%{filter:brightness(.32)}32%{filter:invert(1) brightness(1.15)}42%{filter:sepia(.24) brightness(1.32)}68%{filter:brightness(1.04)}100%{filter:none}}
+  @keyframes soft-expose{0%,22%{filter:brightness(.55)}55%{filter:brightness(1.12)}100%{filter:none}}
   @keyframes inverse-burst{0%,23%{opacity:0}33%{opacity:.78}47%{opacity:.13}65%,100%{opacity:0}}
   @keyframes afterimage{0%,24%{opacity:0;transform:translateX(-4px)}44%{opacity:.24;transform:translateX(2px)}100%{opacity:0;transform:translateX(7px)}}
   @keyframes pull-down{0%{transform:translateY(-6px)}27%{transform:translateY(-17px)}57%{transform:translateY(4px)}81%{transform:translateY(-1px)}100%{transform:translateY(0)}}
@@ -110,6 +112,7 @@ export class RelayTimeline extends HTMLElement{
    const prior=svg.dataset.frame===id?null:svg.dataset.frame;svg.dataset.frame=id;svg.dataset.active='false';
    svg.querySelector('.frame-number').textContent=shots[id][0];svg.querySelector('.frame-title').textContent=shots[id][1];
    svg.style.setProperty('--cycle',Math.max(72,Math.min(320,length*.78))+'ms');
+   svg.dataset.negative=String(length>=340);
    svg.querySelector('.ghost').innerHTML=art[prior]??'';
    svg.querySelector('.aperture').innerHTML=art[id];
    if(enter){void svg.getBoundingClientRect();svg.dataset.active='true'}
@@ -121,7 +124,7 @@ export class RelayTimeline extends HTMLElement{
   rail.replaceChildren();
   for(const f of this.#draft){
    const b=document.createElement('button'),id=document.createElement('span');id.textContent=shots[f.id][0]+'  /  '+shots[f.id][1];b.setAttribute('aria-label',f.name);b.append(id,document.createTextNode(f.name));b.setAttribute('aria-pressed',String(f.id===this.#id));
-   b.onclick=()=>{this.#stop();this.#id=f.id;this.#draw(f.name+' selected.');this.#selected()?.focus()};
+   b.onclick=()=>{this.#stop();this.#id=f.id;this.#draw(f.name+' selected.');this.#paint(f.id,0,true,180);this.#selected()?.focus()};
    b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const i=this.#draft.indexOf(f);rail.children[Math.max(0,Math.min(this.#draft.length-1,i+d))].click()}};
    rail.append(b);
   }
