@@ -117,6 +117,7 @@ export class RelayTimeline extends HTMLElement{
    svg.querySelector('.aperture').innerHTML=art[id];
    if(enter){void svg.getBoundingClientRect();svg.dataset.active='true'}
   }
+  if(!enter)svg.dataset.active='false';
   svg.style.setProperty('--progress',String(progress));
  }
  #draw(text){
