@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" role="img" aria-labelledby="title desc">
+<title id="title">Screenprint Relay UI</title><desc id="desc">Apricot lettering and three ultramarine storyboard panels with dot-screen flare, coil and cut imagery.</desc>
+<defs><pattern id="dot" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#171449"/></pattern></defs>
+<path fill="#2821cd" d="M0 0h1000v380H0z"/><path fill="url(#dot)" d="M0 0h1000v380H0z"/>
+<path fill="#171449" d="m38 47 393-13 24 319-411-1Z"/><path fill="#ffb17b" d="m29 37 393-13 23 317-410-1Z"/>
+<g font-family="system-ui" font-weight="900" font-size="62" fill="#171449"><text x="50" y="147">Screenprint</text><text x="50" y="215">Relay UI</text></g><text fill="#171449" x="52" y="280" font-family="monospace" font-weight="bold" font-size="14" letter-spacing="2">STORYBOARD DESK · N°01</text>
+<path fill="#171449" d="m464 64 508-29-13 309-482-2z"/><path fill="#fff0d0" d="m473 71 488-28-14 288-462 2z"/>
+<path fill="#3a30e8" d="m485 84 152-9-5 238H496zm159-10 151-8-6 246H640zm159-9 146-8-13 255H797z"/><path fill="url(#dot)" opacity=".6" d="m487 84 457-25-12 241-432 3z"/>
+<path fill="#ffb17b" d="m551 113 14 56 53-22-28 36 29 39-46-13-16 56-19-49-39 12 25-40-26-28 41 11Z"/>
+<path fill="none" stroke="#ffb17b" stroke-width="11" d="M653 181c12-67 130-54 119 10s-103 48-98 4 66-42 63-5-40 17-36 4"/>
+<path fill="#ffb17b" d="m807 232 92-105-21 55 56-18-43 34-29 63 7-48z"/>
+</svg>
