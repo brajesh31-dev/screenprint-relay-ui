@@ -1,8 +1,9 @@
-:root{color-scheme:light;background:#2921c9;color:#fff0d0;font:16px/1.5 system-ui}
-*{box-sizing:border-box}body{min-height:100vh;margin:0;background:radial-gradient(circle,#181550 1px,transparent 1.5px) 0 0/8px 8px,#2921c9}
-main{max-width:72rem;margin:auto;padding:clamp(1rem,4vw,3.2rem)}
-header{background:#ffb17b;color:#191544;border:3px solid #181550;box-shadow:7px 7px #161440;padding:clamp(1rem,4vw,2.4rem);margin-bottom:1.2rem}
-h1{font:900 clamp(2.85rem,9.5vw,7rem)/.88 system-ui;letter-spacing:-.085em;margin:.5rem 0 1rem}header p:last-child{font-size:clamp(1rem,2.5vw,1.27rem);max-width:31rem;margin:0}.series{font:800 .75rem ui-monospace,monospace;letter-spacing:.12em}
-nav{padding:.7rem 0;color:#fff0d0}nav ul{display:flex;flex-wrap:wrap;gap:.4rem 1rem;list-style:none;margin:0;padding:0}
-a{color:#ffe4b0;text-underline-offset:.18rem}a:focus-visible{outline:2px solid #ffe4b0;outline-offset:3px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;align-items:start}footer{padding:1.1rem 0;font-size:.9rem}
+:root{color-scheme:dark;background:#1a1924;color:#f6dfc7;font:15px/1.5 system-ui}
+*{box-sizing:border-box}body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 40% -22%,#53546c 0,transparent 54%) fixed,#1a1924}
+main{max-width:66rem;margin:auto;padding:clamp(.85rem,3vw,2.6rem)}
+header{padding:.6rem 0 1.35rem;border-bottom:1px solid #6a6575;margin:0 0 1.1rem;display:flex;align-items:flex-end;justify-content:space-between;gap:.9rem;flex-wrap:wrap}
+h1{font:normal clamp(2.2rem,6.4vw,4.6rem)/.98 Georgia,serif;letter-spacing:-.068em;margin:.32rem 0 0}
+header p:last-child{font-size:.93rem;max-width:17rem;margin:0;color:#d5bca8}.series{font:700 .68rem ui-monospace,monospace;letter-spacing:.12em;color:#efb88e;margin:0}
+nav{padding:.75rem 0;color:#f9e2c8}nav ul{display:flex;flex-wrap:wrap;gap:.35rem .8rem;list-style:none;margin:0;padding:0}
+a{color:#ffd2a8;text-underline-offset:.19rem}a:focus-visible{outline:2px solid #ffe4b0;outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.75rem;align-items:start}footer{padding:1.1rem 0;font-size:.86rem;color:#d5bca8}
