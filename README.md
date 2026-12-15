@@ -24,3 +24,9 @@ Each slug installs independently as `@brajesh31-dev/screenprint-relay-ui-{slug}`
 See [API](docs/API.md), [architecture](docs/ARCHITECTURE.md), [accessibility](ACCESSIBILITY.md), and [verification](docs/VERIFICATION.md). Local builds and tarballs are not public publication. Follow [release gates](RELEASE.md) for hosted checks.
 
 Original art and code by Brajesh Kumar · [MIT](LICENSE).
+
+## Install the release
+
+[Live gallery](https://brajesh31-dev.github.io/screenprint-relay-ui/) · [Versioned downloads](https://github.com/brajesh31-dev/screenprint-relay-ui/releases)
+
+For GitHub Packages, set the `@brajesh31-dev` scope to `https://npm.pkg.github.com` and authenticate locally. Install `@brajesh31-dev/screenprint-relay-ui@1.0.0` for all ten instruments or install just the package for one slug. The tagged browser archive can be served with no build or registry account. Keep credentials out of the checkout.
