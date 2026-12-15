@@ -1,3 +1,9 @@
+const escapeText=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const text=(x,y,t,c='#e6c9a8',size=10)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="monospace" font-size="'+size+'">'+escapeText(t)+'</text>';
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" rx="2" fill="'+c+'"/>';
+const tile=(x,y,w,h,t)=>rect(x,y,w,h,'#5b4a5e')+rect(x+3,y+3,w-6,1,'#ac8983')+text(x+9,y+26,t,'#f4c99e',13);
+const bar=(y,w,c)=>rect(51,y,235,11,'#4c4058')+rect(51,y,w,11,c);
+const draw=(v,r)=>{const [scene,shot,take]=r.id.split('-');return [scene,shot,take].map((token,i)=>tile(17+i*100,18,85,43,token)).join('');};
 const fields=[["scene", "Scene", "text", "A12"], ["shot", "Shot", "number", "3", "1", "999"], ["take", "Take", "number", "2", "1", "999"]];
 export function calculate(v){
  if(!fields.every(([id,,type,,lo,hi])=>type==='number'?Number.isInteger(v[id])&&v[id]>=Number(lo)&&v[id]<=Number(hi):typeof v[id]==='string'&&v[id].length<=5000))return null;
@@ -9,13 +15,15 @@ export class RelaySlate extends HTMLElement{
  constructor(){
   super();this.#root=this.attachShadow({mode:'open'});
   this.#root.innerHTML=`<style>
-  :host{display:block;background:#fff0d0;color:#191645;padding:clamp(1rem,3vw,1.6rem);font:15px/1.45 system-ui;border:2px solid #1c1949;box-shadow:5px 5px #171540;color-scheme:light}*{box-sizing:border-box}
-  h2{font:900 clamp(1.65rem,5vw,2.6rem)/1 system-ui;margin:.4rem 0;letter-spacing:-.055em}p{margin:.65rem 0}small{font:800 .73rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-  .fields{display:grid;gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}label{display:grid;align-content:space-between;gap:.25rem}input,textarea,button{font:inherit;width:100%;min-width:0;min-height:44px;color:#221948;background:#fff7e6;border:1px solid #312052;padding:.35rem .6rem}button{width:auto;cursor:pointer}button:disabled{opacity:.5;cursor:default}textarea{resize:vertical;min-height:72px} :focus-visible{outline:3px solid #6f27c6;outline-offset:3px}[aria-invalid=true]{border:2px solid #933619}
-  .stamp{display:grid;place-items:center;font:800 2.2rem ui-monospace,monospace;color:#ffb17b;height:58px;margin-top:.8rem;background:radial-gradient(circle,#14153f 1.1px,transparent 1.6px) 0 0/7px 7px,#2620c8}.stamp b{transform:rotate(-7deg);transition:transform .25s}.stamp[data-active=true] b{transform:rotate(0deg) scale(1.1)}[role=status]{background:#efe0c2;white-space:pre-wrap;overflow-wrap:anywhere;padding:.55rem;margin:.55rem 0}
-  @media(prefers-reduced-motion:reduce){.stamp b{transition:none}}
+  :host{display:block;background:#30293b;color:#f2dcc3;padding:clamp(1rem,3vw,1.6rem);font:15px/1.45 system-ui;border:1px solid #6e6173;border-radius:8px;color-scheme:dark}*{box-sizing:border-box}
+  h2{font:normal clamp(1.55rem,5vw,2.35rem)/1 Georgia,serif;margin:.4rem 0;letter-spacing:-.055em}p{margin:.65rem 0}small{font:800 .73rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+  .fields{display:grid;gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}label{display:grid;align-content:space-between;gap:.25rem}input,textarea,button{font:inherit;width:100%;min-width:0;min-height:44px;color:#f3ddc5;background:#252133;border:1px solid #74677d;padding:.35rem .6rem}button{width:auto;cursor:pointer}button:disabled{opacity:.5;cursor:default}textarea{resize:vertical;min-height:72px} :focus-visible{outline:3px solid #f1b389;outline-offset:3px}[aria-invalid=true]{border:2px solid #933619}
+  .register-art{display:block;width:100%;height:79px;margin-top:.8rem;background:#211e31;border:1px solid #6a5c70;border-radius:5px}
+  [role=status]{background:#2a2638;white-space:pre-wrap;overflow-wrap:anywhere;padding:.55rem;margin:.55rem 0;border-left:2px solid #c28c74}
+  .register-art g{opacity:.92;transition:opacity .18s}.register-art[data-ready=false] g{opacity:0}
+  @media(prefers-reduced-motion:reduce){.register-art g{transition:none}}
   </style><section aria-label="Shot slate"><small>04 / Label</small><h2>Shot slate</h2><p>Format a scene, shot and take into a transferable production ID.</p><div class="fields">
-  ${fields.map(([k,n,t,val,lo,hi])=>'<label>'+n+(t==='textarea'?'<textarea id="'+k+'" maxlength="5000">'+val+'</textarea>':'<input id="'+k+'" type="'+t+'" '+(t==='number'?'required min="'+lo+'" max="'+hi+'" step="1"':'maxlength="40"')+' value="'+val+'">')+'</label>').join('')}</div><div class="stamp" aria-hidden="true"><b>✦</b></div><p role="status"></p><button>Copy result</button><span class="copy-status" aria-live="polite"></span></section>`;
+  ${fields.map(([k,n,t,val,lo,hi])=>'<label>'+n+(t==='textarea'?'<textarea id="'+k+'" maxlength="5000">'+val+'</textarea>':'<input id="'+k+'" type="'+t+'" '+(t==='number'?'required min="'+lo+'" max="'+hi+'" step="1"':'maxlength="40"')+' value="'+val+'">')+'</label>').join('')}</div><svg class="register-art" viewBox="0 0 308 76" aria-hidden="true"><path d="M9 6h290v64H9Z" fill="none" stroke="#5b4d61"/><g></g></svg><p role="status"></p><button>Copy result</button><span class="copy-status" aria-live="polite"></span></section>`;
   this.#root.addEventListener('input',()=>this.#paint(true));
   const copy=this.#root.querySelector('button');
   if(copy)copy.onclick=async()=>{try{await navigator.clipboard.writeText(this.#text);this.#root.querySelector('.copy-status').textContent='Copied.'}catch{this.#root.querySelector('.copy-status').textContent='Could not access clipboard. Select and copy the result text.'}};
@@ -23,10 +31,10 @@ export class RelaySlate extends HTMLElement{
  }
  get value(){return Object.fromEntries(fields.map(([key,,t])=>[key,this.#root.getElementById(key)[t==='number'?'valueAsNumber':'value']]))}
  #paint(emit){
-  const v=this.value,r=calculate(v),status=this.#root.querySelector('[role=status]'),copy=this.#root.querySelector('button'),stamp=this.#root.querySelector('.stamp');
+  const v=this.value,r=calculate(v),status=this.#root.querySelector('[role=status]'),copy=this.#root.querySelector('button'),art=this.#root.querySelector('.register-art');
   for(const [k] of fields){const el=this.#root.getElementById(k);el.setAttribute('aria-invalid',String(!el.validity.valid))}
   this.#text=r?(r.id):'';status.textContent=r?this.#text:'Check input values or their permitted relationship.';
-  stamp.dataset.active=String(emit&&!!r);if(copy){copy.disabled=!r||!this.#text;this.#root.querySelector('.copy-status').textContent=''}
+  art.dataset.ready=String(!!r);art.querySelector('g').innerHTML=r?draw(v,r):'';if(copy){copy.disabled=!r||!this.#text;this.#root.querySelector('.copy-status').textContent=''}
   
   if(r&&emit)this.dispatchEvent(new CustomEvent('relay-slate',{detail:{...v,...r},bubbles:true,composed:true}));
  }
