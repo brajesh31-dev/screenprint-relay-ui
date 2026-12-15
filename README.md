@@ -1,6 +1,6 @@
 # Screenprint Relay UI
 
-![Original comic-style storyboard with a halftone flare, coil and diagonal cut](docs/hero.svg)
+![Original signal ridge work-print under a plated nickel film gate](docs/hero.svg)
 
 Ten browser-native working controls for storyboard timing, layout, screen ink checks, and sequence handoff. Everything runs directly in the gallery; nothing needs media upload.
 
