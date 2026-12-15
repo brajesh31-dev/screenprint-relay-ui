@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /timeline
+      - /crop
+      - /frames
+      - /slate
+      - /dialogue
+      - /contact
+      - /caption
+      - /contrast
+      - /names
+      - /cue
+    schedule:
+      interval: weekly
