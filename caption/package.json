@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/screenprint-relay-ui-caption",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Caption wrap by Screenprint Relay UI",
+  "exports": "./caption.js",
+  "files": [
+    "caption.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/screenprint-relay-ui.git"
+  },
+  "sideEffects": true
+}
