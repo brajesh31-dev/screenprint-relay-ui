@@ -1,9 +1,10 @@
 const fields=[["width", "Source width (px)", 1, 16000, 1600], ["height", "Source height (px)", 1, 16000, 900], ["rw", "Ratio width", 1, 100, 4], ["rh", "Ratio height", 1, 100, 5], ["inset", "Safe inset per edge (%)", 0, 49, 10]];
 export function calculate(v){
  if(!fields.every(([k,,lo,hi])=>Number.isInteger(v[k])&&v[k]>=lo&&v[k]<=hi))return null;
- const factor=Math.min(Math.floor(v.width/v.rw),Math.floor(v.height/v.rh));
+ const gcd=(a,b)=>b?gcd(b,a%b):a;const d=gcd(v.rw,v.rh),rw=v.rw/d,rh=v.rh/d;
+ const factor=Math.min(Math.floor(v.width/rw),Math.floor(v.height/rh));
  if(!factor)return null;
- const w=factor*v.rw,h=factor*v.rh;return {w,h,x:Math.floor((v.width-w)/2),y:Math.floor((v.height-h)/2),safeW:Math.floor(w*(100-2*v.inset)/100),safeH:Math.floor(h*(100-2*v.inset)/100)};
+ const w=factor*rw,h=factor*rh;return {w,h,x:Math.floor((v.width-w)/2),y:Math.floor((v.height-h)/2),safeW:Math.floor(w*(100-2*v.inset)/100),safeH:Math.floor(h*(100-2*v.inset)/100)};
 }
 export class RelayCrop extends HTMLElement{
  #root;
