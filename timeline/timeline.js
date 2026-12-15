@@ -27,7 +27,7 @@ export class RelayTimeline extends HTMLElement{
   <div class="actions"><button id="earlier">Move earlier</button><button id="later">Move later</button></div>
   <div class="actions"><button id="play" data-primary>Play draft</button><button id="save">Save sequence</button><button id="cancel">Cancel draft</button></div><p role="status"></p></section>`;
   this.#root.querySelector('input').oninput=e=>{
-   this.#stop();e.target.setAttribute('aria-invalid',String(!e.target.validity.valid));
+   this.#stop();this.#paint(this.#id,0,false);e.target.setAttribute('aria-invalid',String(!e.target.validity.valid));
    if(e.target.validity.valid)this.#draft.find(f=>f.id===this.#id).duration=e.target.valueAsNumber;
    this.#buttons();this.#status(e.target.validity.valid?'Draft duration updated.':'Enter an integer duration from 100 through 4000 ms.');
   };
@@ -50,8 +50,8 @@ export class RelayTimeline extends HTMLElement{
  }
  #paint(id,progress,enter){
   const svg=this.#root.querySelector('svg');
-  if(svg.dataset.frame!==id){
-   const prior=svg.dataset.frame;svg.dataset.frame=id;svg.dataset.active='false';
+  if(svg.dataset.frame!==id||(enter&&svg.dataset.active==='false')){
+   const prior=svg.dataset.frame===id?null:svg.dataset.frame;svg.dataset.frame=id;svg.dataset.active='false';
    svg.querySelector('.ghost').innerHTML=art[prior]??'';
    svg.querySelector('.aperture').innerHTML=art[id];
    if(enter){void svg.getBoundingClientRect();svg.dataset.active='true'}
@@ -72,6 +72,7 @@ export class RelayTimeline extends HTMLElement{
  }
  #stop(report=false){if(this.#raf)cancelAnimationFrame(this.#raf);this.#raf=0;this.#root.getElementById('play').textContent='Play draft';if(report){this.#paint(this.#id,0,false);this.#status('Playback stopped.')}}
  #play(){
+  this.#root.querySelector('svg').dataset.active='false';
   const total=this.#draft.reduce((s,f)=>s+f.duration,0),start=performance.now();this.#root.getElementById('play').textContent='Stop preview';this.#status('Playing draft.');
   const step=now=>{
    const elapsed=Math.max(0,now-start);const f=frameAt(this.#draft,elapsed);
